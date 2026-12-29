@@ -7,7 +7,7 @@ app = Flask(__name__)
 def home():
 	return jsonify({
 		"application": "AWS Devops CICD Project",
-		"version": "1.0",
+		"version": "1.1",
 		"message": "Application deployed sucessfully!",
 		"hostname": socket.gethostname(),
 		"status": "Running"
