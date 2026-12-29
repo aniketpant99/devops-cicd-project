@@ -1,5 +1,5 @@
 apiVersion: apps/v1
-kind: Depolyement
+kind: Deployement
 
 metadata:
   name: flask-deployement
@@ -21,7 +21,7 @@ spec:
         image: flask-devops:initial
         imagePullPolicy: Never
         ports:
-          - conatinerPort: 5000
+          - containerPort: 5000
 
         readinessProbe:
           httpGet:
