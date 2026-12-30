@@ -10,7 +10,7 @@ def home():
 		"version": "1.2",
 		"message": "Application deployed sucessfully!",
 		"hostname": socket.gethostname(),
-		"status": "Running"
+		"status": "Stopped"
 	})
 
 @app.route("/health")
