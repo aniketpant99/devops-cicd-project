@@ -45,13 +45,13 @@ pipeline {
 	}
 
 	stage('Deploy to Kubernetes') {
-		steps {
-			sh '''
-				kubectl apply -f k8s/
-				kubectl set image deployment/${APP_NAME} ${CONATINER_NAME}=${IMAGE_NAME}:${BUILD_NUMBER}
-				kubectl rollout status deployment/${APP_NAME} --timeout=180s 
-			'''
-		}
+    		steps {
+        		sh '''
+            		kubectl apply -f k8s/
+            		kubectl set image deployment/flask-deployment flask-container=flask-devops:${BUILD_NUMBER}
+            		kubectl rollout status deployment/flask-deployment
+        		'''
+    		}
 	}
 
 	stage('Verify Deployment') {
