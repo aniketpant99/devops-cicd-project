@@ -61,7 +61,7 @@ pipeline {
 				kubectl get pods
 				kubectl get services
 
-				curl --fail http:127.0.0.1:30080/health
+				curl --fail http://127.0.0.1:30080/health
 			'''
 		}
 	}
