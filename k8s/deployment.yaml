@@ -1,46 +1,51 @@
 apiVersion: apps/v1
-kind: Deployement
+kind: Deployment
 
 metadata:
-  name: flask-deployement
+  name: flask-deployment
+  labels:
+    app: flask
 
 spec:
   replicas: 3
 
   selector:
     matchLabels:
-      app: flask-app
+      app: flask
 
   template:
     metadata:
       labels:
-        app: flask-app
+        app: flask
+
     spec:
       containers:
         - name: flask-container
-        image: flask-devops:initial
-        imagePullPolicy: Never
-        ports:
-          - containerPort: 5000
+          image: flask-devops:1
+          imagePullPolicy: Never
 
-        readinessProbe:
-          httpGet:
-            path: /health
-            port: 5000
+          ports:
+            - containerPort: 5000
+
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5000
             initialDelaySeconds: 5
-            periodSeconds: 5
+            periodSeconds: 10
 
-        livenessProbe:
-          httpGet:
-          path: /health
-          port: 5000
-          initialDelaySeconds: 10
-          periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 5000
+            initialDelaySeconds: 15
+            periodSeconds: 20
 
-        resources:
-          requests:
-            cpu: "100m"
-            memory: "64Mi"
-          limits:
-            cpu: "500m"
-            memory: "256Mi"
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "100m"
+            limits:
+              memory: "256Mi"
+              cpu: "500m"
+
